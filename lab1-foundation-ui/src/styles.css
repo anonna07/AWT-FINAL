@@ -1,0 +1,219 @@
+/* ---------- Design tokens (CSS custom properties) ---------- */
+:root {
+  /* colors */
+  --color-primary: #4f46e5;
+  --color-primary-dark: #3730a3;
+  --color-bg: #f3f4f8;
+  --color-surface: #ffffff;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+
+  /* font sizes */
+  --font-size-sm: 0.8rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 2rem;
+
+  /* spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(17, 24, 39, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+
+/* ---------- Header ---------- */
+.dashboard-header {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #fff;
+  border-radius: var(--radius);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow);
+}
+
+.dashboard-header__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.dashboard-header__title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.dashboard-header__tagline {
+  margin: var(--space-xs) 0 0;
+  opacity: 0.85;
+}
+
+.dashboard-header__stats {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.dashboard-header__nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: var(--space-md);
+}
+
+.dashboard-header__nav a {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.75;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 8px;
+}
+
+.dashboard-header__nav a:hover,
+.dashboard-header__nav a.is-active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- StatBadge ---------- */
+.stat-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 12px;
+  background: rgba(79, 70, 229, 0.08);
+  border: 1px solid rgba(79, 70, 229, 0.18);
+}
+
+.stat-badge__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+.stat-badge__value {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.dashboard-header .stat-badge {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.dashboard-header .stat-badge__label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.dashboard-header .stat-badge__value {
+  color: #fff;
+}
+
+/* ---------- Main ---------- */
+.section-title {
+  margin: var(--space-xl) 0 var(--space-md);
+  font-size: var(--font-size-lg);
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-md);
+}
+
+/* ---------- StudentCard ---------- */
+.student-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.student-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.12);
+}
+
+.student-card__top {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.student-card__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  background: var(--color-bg);
+  border: 2px solid var(--color-primary);
+}
+
+.student-card__name {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.student-card__meta,
+.student-card__major {
+  margin: 2px 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+.student-card__stats {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.student-card__courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ---------- CourseTag ---------- */
+.course-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--tag-color);
+  background: color-mix(in srgb, var(--tag-color) 14%, white);
+  border: 1px solid color-mix(in srgb, var(--tag-color) 35%, white);
+}
